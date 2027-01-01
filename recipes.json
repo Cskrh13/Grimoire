@@ -197,5 +197,51 @@
         "description": "Verser la poudre dans un récipient hermétique et conserver à l'abri de la lumière. Le mélange peut se garder pendant des mois, bien qu'il soit meilleur frais."
       }
     ]
+  },
+  {
+    "id": "recipe_005",
+    "name": "Épices spéciales",
+    "category": "Autres",
+    "description": "Mélange d'épices aux saveurs festives, préparé en préparation du Voile d'hiver. Nécessaire pour préparer les friandises préférées du Grandpère Hiver pour sa visite annuelle. S'utilise pour les biscuits de pain d'épice, la tarte à la citrouille et le cidre chaud.",
+    "image": "",
+    "servings": 4,
+    "preparation_time": 5,
+    "cooking_time": 0,
+    "ingredients": [
+      {
+        "ingredient_id": "ingredient_019",
+        "quantity": 1,
+        "unit": "c. à café"
+      },
+      {
+        "ingredient_id": "ingredient_015",
+        "quantity": 1,
+        "unit": "c. à café"
+      },
+      {
+        "ingredient_id": "ingredient_020",
+        "quantity": 1,
+        "unit": "c. à café"
+      },
+      {
+        "ingredient_id": "ingredient_017",
+        "quantity": 0.5,
+        "unit": "c. à café"
+      },
+      {
+        "ingredient_id": "ingredient_021",
+        "quantity": 0.25,
+        "unit": "c. à café"
+      }
+    ],
+    "steps": [
+      {
+        "description": "Mélanger les épices et les verser dans un récipient hermétique."
+      },
+      {
+        "description": "Conserver à l'abri de la lumière."
+      }
+    ],
+    "favorite": false
   }
 ]
