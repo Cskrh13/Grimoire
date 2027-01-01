@@ -243,5 +243,261 @@
       }
     ],
     "favorite": false
+  },
+  {
+    "id": "recipe_006",
+    "name": "Épices nordiques",
+    "category": "Autres",
+    "description": "Mélange d'épices qui rehaussera le goût de n'importe quel plat et réchauffera aussi le guerrier. Une chaleur bienvenue dans les régions glacées du Norfendre, où la récolte de ces épices fait partie des traditions. S'utilise pour l'en-cas du pisteur, la soupe de poulet fumante, le saumon brûle-langue et le steak de brochepelle rendre.",
+    "image": "",
+    "servings": 4,
+    "preparation_time": 5,
+    "cooking_time": 0,
+    "ingredients": [
+      {
+        "ingredient_id": "ingredient_018",
+        "quantity": 1,
+        "unit": "c. à café"
+      },
+      {
+        "ingredient_id": "ingredient_022",
+        "quantity": 1,
+        "unit": "c. à café"
+      },
+      {
+        "ingredient_id": "ingredient_023",
+        "quantity": 1,
+        "unit": "c. à café"
+      },
+      {
+        "ingredient_id": "ingredient_024",
+        "quantity": 0.5,
+        "unit": "c. à café"
+      },
+      {
+        "ingredient_id": "ingredient_025",
+        "quantity": 0.5,
+        "unit": "c. à café"
+      },
+      {
+        "ingredient_id": "ingredient_020",
+        "quantity": 0.25,
+        "unit": "c. à café"
+      },
+      {
+        "ingredient_id": "ingredient_026",
+        "quantity": 0.25,
+        "unit": "c. à café"
+      }
+    ],
+    "steps": [
+      {
+        "description": "Mélanger les épices et les broyer dans un moulin à café ou à épices."
+      },
+      {
+        "description": "Verser dans un récipient hermétique et conserver à l'abri de la lumière."
+      }
+    ]
+  },
+  {
+    "id": "recipe_007",
+    "name": "Herbes automnales",
+    "category": "Autres",
+    "description": "Mélange d'herbes préféré des chefs de Hurlevent, utilisé à l'occasion de la célébration des récoltes durant les Bienfaits du pèlerin. S'utilise pour les patates douces confites et la dinde rôtie à petit feu.",
+    "image": "",
+    "servings": 4,
+    "preparation_time": 5,
+    "cooking_time": 0,
+    "ingredients": [
+      {
+        "ingredient_id": "ingredient_027",
+        "quantity": 2,
+        "unit": "c. à café"
+      },
+      {
+        "ingredient_id": "ingredient_028",
+        "quantity": 2,
+        "unit": "c. à café"
+      },
+      {
+        "ingredient_id": "ingredient_029",
+        "quantity": 1,
+        "unit": "c. à café"
+      },
+      {
+        "ingredient_id": "ingredient_015",
+        "quantity": 0.5,
+        "unit": "c. à café"
+      },
+      {
+        "ingredient_id": "ingredient_020",
+        "quantity": 0.25,
+        "unit": "c. à café"
+      },
+      {
+        "ingredient_id": "ingredient_019",
+        "quantity": 0.25,
+        "unit": "c. à café"
+      },
+      {
+        "ingredient_id": "ingredient_030",
+        "quantity": 1,
+        "unit": "c. à café"
+      }
+    ],
+    "steps": [
+      {
+        "description": "Mélanger toutes les épices et les réduire en poudre avec un moulin à épices ou à café."
+      },
+      {
+        "description": "Ajouter les pétales de bleuets et verser dans un récipient hermétique."
+      },
+      {
+        "description": "Conserver à l'abri de la lumière."
+      }
+    ]
+  },
+  {
+    "id": "recipe_008",
+    "name": "Steak de brochepelle tendre",
+    "category": "Plats principaux",
+    "description": "Le brochepelle est le croisement entre un sanglier et un cerf. C'est la viande préférée des magiciens, qui prétendent qu'elle les aide à jeter leurs sorts. À servir avec des légumes verts rôtis, des carottes sautées et un vin rouge plein et puissant.",
+    "image": "",
+    "servings": 4,
+    "preparation_time": 5,
+    "cooking_time": 15,
+    "ingredients": [
+      {
+        "ingredient_id": "ingredient_031",
+        "quantity": 1000,
+        "unit": "g"
+      },
+      {
+        "ingredient_id": "ingredient_032",
+        "quantity": 1,
+        "unit": "c. à soupe"
+      },
+      {
+        "ingredient_id": "ingredient_010",
+        "quantity": 1.5,
+        "unit": "c. à soupe"
+      },
+      {
+        "ingredient_id": "ingredient_033",
+        "quantity": 1,
+        "unit": "c. à café"
+      },
+      {
+        "ingredient_id": "ingredient_009",
+        "quantity": 1,
+        "unit": "gousse"
+      },
+      {
+        "ingredient_id": "ingredient_004",
+        "quantity": 25,
+        "unit": "cl"
+      },
+      {
+        "ingredient_id": "ingredient_034",
+        "quantity": 1,
+        "unit": "c. à soupe"
+      }
+    ],
+    "steps": [
+      {
+        "description": "Mettre le beurre et l'huile d'olive à chauffer dans une poêle sur feu moyen."
+      },
+      {
+        "description": "Mélanger le sel, les épices nordiques et l'ail dans un bol, puis enduire généreusement les deux côtés des biftecks de cette préparation."
+      },
+      {
+        "description": "Faire cuire les steaks 1 à 2 minutes dans la poêle, puis ajouter le vin avec précaution en faisant attention aux projections."
+      },
+      {
+        "description": "Quand la cuisson convient, poser la viande sur une planche à découper, la couvrir de papier d'aluminium et laisser reposer pendant que la sauce réduit."
+      },
+      {
+        "description": "Laisser sur le feu 10 minutes environ : la sauce doit avoir épaissi mais être encore liquide."
+      }
+    ]
+  },
+  {
+    "id": "recipe_009",
+    "name": "Biscuits sablés rustiques aux épices",
+    "category": "Desserts",
+    "description": "Biscuits triangulaires épais, dorés et croustillants à l'extérieur, à la texture sablée et parfumés aux épices douces. Recette reconstituée à partir de l'apparence visuelle.",
+    "image": "",
+    "servings": 20,
+    "preparation_time": 15,
+    "cooking_time": 20,
+    "ingredients": [
+      {
+        "ingredient_id": "ingredient_011",
+        "quantity": 250,
+        "unit": "g"
+      },
+      {
+        "ingredient_id": "ingredient_010",
+        "quantity": 125,
+        "unit": "g"
+      },
+      {
+        "ingredient_id": "ingredient_035",
+        "quantity": 100,
+        "unit": "g"
+      },
+      {
+        "ingredient_id": "ingredient_012",
+        "quantity": 1,
+        "unit": "pièce"
+      },
+      {
+        "ingredient_id": "ingredient_015",
+        "quantity": 1,
+        "unit": "c. à café"
+      },
+      {
+        "ingredient_id": "ingredient_019",
+        "quantity": 0.5,
+        "unit": "c. à café"
+      },
+      {
+        "ingredient_id": "ingredient_020",
+        "quantity": 1,
+        "unit": "pincée"
+      }
+    ],
+    "steps": [
+      {
+        "description": "Sortir le beurre à l'avance pour qu'il ramollisse à température ambiante."
+      },
+      {
+        "description": "Mélanger le beurre mou avec le sucre jusqu'à obtenir une préparation crémeuse et homogène."
+      },
+      {
+        "description": "Ajouter l'œuf et mélanger soigneusement."
+      },
+      {
+        "description": "Incorporer progressivement la farine, la cannelle, le gingembre moulu et la noix de muscade."
+      },
+      {
+        "description": "Mélanger jusqu'à obtenir une pâte homogène, puis former une boule."
+      },
+      {
+        "description": "Étaler la pâte sur une épaisseur d'environ 1 cm."
+      },
+      {
+        "description": "Découper la pâte en triangles et les disposer sur une plaque recouverte de papier cuisson."
+      },
+      {
+        "description": "Préchauffer le four à 180 °C."
+      },
+      {
+        "description": "Enfourner pendant 15 à 20 minutes, jusqu'à ce que les biscuits soient bien dorés sur les bords."
+      },
+      {
+        "description": "Laisser refroidir complètement avant de déguster afin que les biscuits deviennent plus fermes et croustillants."
+      }
+    ]
   }
 ]
