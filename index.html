@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17100b">
+  <meta name="description" content="Un grimoire de cuisine aux allures de jeu de rôle fantasy.">
+  <title>Le Grimoire — Cuisine</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Crimson+Text:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <div class="brand-mark" aria-hidden="true">✦</div>
+      <div class="brand">
+        <div class="eyebrow">Le grimoire des saveurs</div>
+        <h1>Cuisine</h1>
+      </div>
+      <div class="top-actions">
+        <button class="btn btn-ghost" id="exportBtn" title="Exporter les données">⇩ <span>Exporter</span></button>
+        <button class="btn btn-ghost" id="importBtn" title="Importer une sauvegarde">⇧ <span>Importer</span></button>
+        <input type="file" id="importFile" accept="application/json,.json" hidden>
+        <button class="btn btn-gold" id="addRecipeBtn">＋ Ajouter une recette</button>
+      </div>
+    </header>
+
+    <section class="progress-row">
+      <span class="progress-label">RECETTES DU GRIMOIRE</span>
+      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+      <span class="progress-count" id="progressCount">0 recettes</span>
+    </section>
+
+    <section class="toolbar">
+      <label class="search-wrap"><span>⌕</span><input id="searchInput" type="search" placeholder="Rechercher une recette ou un ingrédient…"></label>
+      <button class="btn btn-dark" id="ingredientBtn">⚗ Ingrédients</button>
+      <button class="btn btn-dark" id="favoritesBtn" aria-pressed="false">☆ Favoris</button>
+    </section>
+
+    <section class="workbench">
+      <aside class="sidebar panel">
+        <div class="panel-heading"><span>Répertoire</span><span class="ornament">◆</span></div>
+        <div class="category-list" id="categoryList"></div>
+        <div class="sidebar-note">« Les meilleures aventures commencent autour d’une table. »</div>
+      </aside>
+
+      <section class="recipe-panel panel">
+        <div class="panel-heading"><span id="listHeading">Toutes les recettes</span><span class="muted" id="recipeCount"></span></div>
+        <div id="recipeList" class="recipe-list"></div>
+        <div id="emptyState" class="empty-state" hidden>
+          <div class="empty-icon">✧</div><h2>Aucune recette trouvée</h2>
+          <p>Essayez une autre recherche ou ajoutez une nouvelle recette au grimoire.</p>
+        </div>
+      </section>
+
+      <section class="detail-panel panel" id="detailPanel">
+        <div id="recipeDetail" class="recipe-detail">
+          <div class="welcome-art">✦</div>
+          <h2>Bienvenue au grimoire</h2>
+          <p>Sélectionnez une recette dans le répertoire pour découvrir ses composants et ses étapes de préparation.</p>
+        </div>
+      </section>
+    </section>
+    <footer><span>LE GRIMOIRE DES SAVEURS</span><span>Un peu de magie, beaucoup de gourmandise.</span></footer>
+  </main>
+
+  <dialog id="recipeDialog" class="modal">
+    <form id="recipeForm" method="dialog">
+      <div class="modal-head"><div><div class="eyebrow">Nouvelle création</div><h2 id="recipeDialogTitle">Ajouter une recette</h2></div><button type="button" class="close-btn" data-close="recipeDialog">×</button></div>
+      <input type="hidden" id="recipeId">
+      <div class="form-grid">
+        <label class="field full">Nom de la recette<input id="recipeName" required maxlength="90" placeholder="Ex. Gratin dauphinois"></label>
+        <label class="field">Catégorie<select id="recipeCategory"><option>Entrées</option><option>Plats principaux</option><option>Accompagnements</option><option>Desserts</option><option>Boissons</option><option>Autres</option></select></label>
+        <label class="field">Nombre de portions<input id="recipeServings" type="number" min="1" value="4" required></label>
+        <label class="field">Préparation (minutes)<input id="prepTime" type="number" min="0" value="15"></label>
+        <label class="field">Cuisson (minutes)<input id="cookTime" type="number" min="0" value="30"></label>
+        <label class="field full">Description<textarea id="recipeDescription" rows="2" placeholder="Quelques mots pour présenter le plat…"></textarea></label>
+        <label class="field full">Image (URL facultative)<input id="recipeImage" type="url" placeholder="https://…"></label>
+      </div>
+      <div class="section-title"><span>Composants</span><button type="button" class="text-btn" id="newIngredientInline">＋ Créer un ingrédient</button></div>
+      <div id="ingredientRows" class="ingredient-editor"></div>
+      <button type="button" class="btn btn-dark add-line" id="addIngredientRow">＋ Ajouter un composant</button>
+      <div class="section-title">Étapes de préparation</div>
+      <div id="stepRows" class="step-editor"></div>
+      <button type="button" class="btn btn-dark add-line" id="addStepRow">＋ Ajouter une étape</button>
+      <div class="modal-actions"><button type="button" class="btn btn-ghost" data-close="recipeDialog">Annuler</button><button type="submit" class="btn btn-gold">✦ Enregistrer la recette</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="ingredientDialog" class="modal small-modal">
+    <form id="ingredientForm" method="dialog">
+      <div class="modal-head"><div><div class="eyebrow">Le garde-manger</div><h2>Ingrédients</h2></div><button type="button" class="close-btn" data-close="ingredientDialog">×</button></div>
+      <p class="modal-intro">Un ingrédient est créé une seule fois, puis réutilisé dans toutes les recettes.</p>
+      <div class="inline-create">
+        <input id="newIngredientName" placeholder="Nom de l'ingrédient" required>
+        <input id="newIngredientIcon" placeholder="Icône" value="✦" maxlength="4" aria-label="Icône">
+        <button class="btn btn-gold" type="submit">Ajouter</button>
+      </div>
+      <div id="ingredientCatalog" class="ingredient-catalog"></div>
+    </form>
+  </dialog>
+
+  <dialog id="cookDialog" class="modal cook-modal">
+    <div class="modal-head"><div><div class="eyebrow">En cuisine</div><h2 id="cookTitle">Préparation</h2></div><button type="button" class="close-btn" data-close="cookDialog">×</button></div>
+    <div class="cook-progress"><div id="cookProgressFill"></div></div>
+    <div class="cook-step-number" id="cookStepNumber">ÉTAPE 1</div>
+    <p class="cook-instruction" id="cookInstruction"></p>
+    <div class="cook-controls"><button class="btn btn-dark" id="cookPrev">← Précédent</button><button class="btn btn-gold" id="cookNext">Étape suivante →</button></div>
+  </dialog>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,145 @@
+[
+  {
+    "id": "recipe_001",
+    "name": "Bœuf bourguignon",
+    "category": "Plats principaux",
+    "description": "Un grand classique mijoté au vin rouge, généreux et réconfortant.",
+    "image": "",
+    "servings": 4,
+    "preparation_time": 30,
+    "cooking_time": 180,
+    "ingredients": [
+      {
+        "ingredient_id": "ingredient_001",
+        "quantity": 800,
+        "unit": "g"
+      },
+      {
+        "ingredient_id": "ingredient_002",
+        "quantity": 3,
+        "unit": "pièces"
+      },
+      {
+        "ingredient_id": "ingredient_003",
+        "quantity": 2,
+        "unit": "pièces"
+      },
+      {
+        "ingredient_id": "ingredient_004",
+        "quantity": 750,
+        "unit": "ml"
+      }
+    ],
+    "steps": [
+      {
+        "description": "Couper la viande en cubes réguliers et éplucher les légumes."
+      },
+      {
+        "description": "Faire dorer les morceaux de bœuf dans une cocotte avec un peu de matière grasse."
+      },
+      {
+        "description": "Ajouter les oignons et les carottes, puis verser le vin rouge."
+      },
+      {
+        "description": "Couvrir et laisser mijoter à feu doux environ 3 heures, jusqu’à ce que la viande soit tendre."
+      }
+    ]
+  },
+  {
+    "id": "recipe_002",
+    "name": "Tartiflette savoyarde",
+    "category": "Plats principaux",
+    "description": "Pommes de terre fondantes, lardons et reblochon gratiné.",
+    "image": "",
+    "servings": 4,
+    "preparation_time": 20,
+    "cooking_time": 40,
+    "ingredients": [
+      {
+        "ingredient_id": "ingredient_005",
+        "quantity": 800,
+        "unit": "g"
+      },
+      {
+        "ingredient_id": "ingredient_006",
+        "quantity": 1,
+        "unit": "pièce"
+      },
+      {
+        "ingredient_id": "ingredient_007",
+        "quantity": 200,
+        "unit": "g"
+      },
+      {
+        "ingredient_id": "ingredient_003",
+        "quantity": 2,
+        "unit": "pièces"
+      },
+      {
+        "ingredient_id": "ingredient_008",
+        "quantity": 100,
+        "unit": "ml"
+      }
+    ],
+    "steps": [
+      {
+        "description": "Préchauffer le four à 200 °C. Cuire les pommes de terre à l’eau, puis les couper en rondelles."
+      },
+      {
+        "description": "Faire revenir les lardons et les oignons émincés dans une poêle."
+      },
+      {
+        "description": "Disposer les pommes de terre et le mélange lardons-oignons dans un plat. Ajouter la crème."
+      },
+      {
+        "description": "Couper le reblochon en deux dans l’épaisseur, le poser croûte vers le haut et enfourner environ 20 minutes, jusqu’à ce qu’il soit gratiné."
+      }
+    ]
+  },
+  {
+    "id": "recipe_003",
+    "name": "Crêpes maison",
+    "category": "Desserts",
+    "description": "Une pâte simple pour des crêpes fines et dorées.",
+    "image": "",
+    "servings": 4,
+    "preparation_time": 10,
+    "cooking_time": 20,
+    "ingredients": [
+      {
+        "ingredient_id": "ingredient_011",
+        "quantity": 250,
+        "unit": "g"
+      },
+      {
+        "ingredient_id": "ingredient_012",
+        "quantity": 3,
+        "unit": "pièces"
+      },
+      {
+        "ingredient_id": "ingredient_008",
+        "quantity": 500,
+        "unit": "ml"
+      },
+      {
+        "ingredient_id": "ingredient_010",
+        "quantity": 30,
+        "unit": "g"
+      }
+    ],
+    "steps": [
+      {
+        "description": "Verser la farine dans un saladier et former un puits."
+      },
+      {
+        "description": "Ajouter les œufs puis incorporer progressivement le lait en fouettant."
+      },
+      {
+        "description": "Ajouter le beurre fondu et laisser reposer la pâte si possible 30 minutes."
+      },
+      {
+        "description": "Cuire de fines couches de pâte dans une poêle chaude légèrement beurrée, environ 1 minute par face."
+      }
+    ]
+  }
+]

@@ -1,0 +1,74 @@
+[
+  {
+    "id": "ingredient_001",
+    "name": "Bœuf à braiser",
+    "category": "Viandes",
+    "icon": "🥩"
+  },
+  {
+    "id": "ingredient_002",
+    "name": "Carotte",
+    "category": "Légumes",
+    "icon": "🥕"
+  },
+  {
+    "id": "ingredient_003",
+    "name": "Oignon",
+    "category": "Légumes",
+    "icon": "🧅"
+  },
+  {
+    "id": "ingredient_004",
+    "name": "Vin rouge",
+    "category": "Boissons",
+    "icon": "🍷"
+  },
+  {
+    "id": "ingredient_005",
+    "name": "Pommes de terre",
+    "category": "Légumes",
+    "icon": "🥔"
+  },
+  {
+    "id": "ingredient_006",
+    "name": "Reblochon",
+    "category": "Fromages",
+    "icon": "🧀"
+  },
+  {
+    "id": "ingredient_007",
+    "name": "Lardons fumés",
+    "category": "Viandes",
+    "icon": "🥓"
+  },
+  {
+    "id": "ingredient_008",
+    "name": "Crème fraîche",
+    "category": "Produits laitiers",
+    "icon": "🥛"
+  },
+  {
+    "id": "ingredient_009",
+    "name": "Ail",
+    "category": "Légumes",
+    "icon": "🧄"
+  },
+  {
+    "id": "ingredient_010",
+    "name": "Beurre",
+    "category": "Produits laitiers",
+    "icon": "🧈"
+  },
+  {
+    "id": "ingredient_011",
+    "name": "Farine",
+    "category": "Épicerie",
+    "icon": "🌾"
+  },
+  {
+    "id": "ingredient_012",
+    "name": "Œufs",
+    "category": "Produits laitiers",
+    "icon": "🥚"
+  }
+]
