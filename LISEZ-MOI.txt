@@ -1,0 +1,12 @@
+INSTALLATION DU WORKER — LE GRIMOIRE DES SAVEURS
+
+Ce ZIP contient worker.js.
+
+IMPORTANT :
+Cloudflare Worker ne se lance pas en téléversant un ZIP dans ChatGPT.
+Le fichier worker.js doit être copié dans l’éditeur de code du Worker
+grimoire-api sur Cloudflare, puis publié avec Deploy.
+
+Le ZIP sert uniquement à transporter ou archiver le fichier.
+Conservez les secrets GITHUB_TOKEN et WRITE_KEY dans Cloudflare.
+Ne partagez jamais leurs valeurs.
