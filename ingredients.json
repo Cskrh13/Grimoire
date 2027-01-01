@@ -124,5 +124,89 @@
     "name": "Poivre moulu",
     "category": "Épicerie",
     "icon": "🧂"
+  },
+  {
+    "id": "ingredient_022",
+    "name": "Baies de genièvrier séchées",
+    "category": "Épicerie",
+    "icon": "🫐"
+  },
+  {
+    "id": "ingredient_023",
+    "name": "Sel fumé",
+    "category": "Épicerie",
+    "icon": "🧂"
+  },
+  {
+    "id": "ingredient_024",
+    "name": "Poivre en grains",
+    "category": "Épicerie",
+    "icon": "🧂"
+  },
+  {
+    "id": "ingredient_025",
+    "name": "Gingembre",
+    "category": "Épicerie",
+    "icon": "🫚"
+  },
+  {
+    "id": "ingredient_026",
+    "name": "Piment de la Jamaïque",
+    "category": "Épicerie",
+    "icon": "🌶️"
+  },
+  {
+    "id": "ingredient_027",
+    "name": "Romarin séché",
+    "category": "Épicerie",
+    "icon": "🌿"
+  },
+  {
+    "id": "ingredient_028",
+    "name": "Thym séché",
+    "category": "Épicerie",
+    "icon": "🌿"
+  },
+  {
+    "id": "ingredient_029",
+    "name": "Marjolaine séchée",
+    "category": "Épicerie",
+    "icon": "🌿"
+  },
+  {
+    "id": "ingredient_030",
+    "name": "Pétales de bleuets",
+    "category": "Épicerie",
+    "icon": "🌸"
+  },
+  {
+    "id": "ingredient_031",
+    "name": "Bifteck",
+    "category": "Viandes",
+    "icon": "🥩"
+  },
+  {
+    "id": "ingredient_032",
+    "name": "Huile d'olive",
+    "category": "Épicerie",
+    "icon": "🫒"
+  },
+  {
+    "id": "ingredient_033",
+    "name": "Épices nordiques",
+    "category": "Épicerie",
+    "icon": "🧂"
+  },
+  {
+    "id": "ingredient_034",
+    "name": "Sel",
+    "category": "Épicerie",
+    "icon": "🧂"
+  },
+  {
+    "id": "ingredient_035",
+    "name": "Sucre",
+    "category": "Épicerie",
+    "icon": "🍬"
   }
 ]
