@@ -141,5 +141,61 @@
         "description": "Cuire de fines couches de pâte dans une poêle chaude légèrement beurrée, environ 1 minute par face."
       }
     ]
+  },
+  {
+    "id": "recipe_004",
+    "name": "Épices pandarènes antiques",
+    "category": "Autres",
+    "description": "Mélange traditionnel d'épices pandarènes, utilisé depuis des millénaires pour parfumer différentes préparations culinaires. Donne environ 30 g de mélange.",
+    "image": "",
+    "servings": 4,
+    "preparation_time": 5,
+    "cooking_time": 0,
+    "ingredients": [
+      {
+        "ingredient_id": "ingredient_013",
+        "quantity": 2,
+        "unit": "c. à café"
+      },
+      {
+        "ingredient_id": "ingredient_014",
+        "quantity": 1,
+        "unit": "c. à café"
+      },
+      {
+        "ingredient_id": "ingredient_015",
+        "quantity": 1,
+        "unit": "c. à café"
+      },
+      {
+        "ingredient_id": "ingredient_016",
+        "quantity": 0.5,
+        "unit": "c. à café"
+      },
+      {
+        "ingredient_id": "ingredient_017",
+        "quantity": 0.5,
+        "unit": "c. à café"
+      },
+      {
+        "ingredient_id": "ingredient_018",
+        "quantity": 0.5,
+        "unit": "c. à café"
+      }
+    ],
+    "steps": [
+      {
+        "description": "Mélanger toutes les épices dans une poêle et les faire dorer sur feu moyen pendant quelques minutes en remuant de temps en temps."
+      },
+      {
+        "description": "Lorsque les épices dégagent un parfum agréable, retirer la poêle du feu et laisser refroidir."
+      },
+      {
+        "description": "Réduire le mélange en poudre avec un moulin à épices ou à café."
+      },
+      {
+        "description": "Verser la poudre dans un récipient hermétique et conserver à l'abri de la lumière. Le mélange peut se garder pendant des mois, bien qu'il soit meilleur frais."
+      }
+    ]
   }
 ]
