@@ -70,5 +70,41 @@
     "name": "Œufs",
     "category": "Produits laitiers",
     "icon": "🥚"
+  },
+  {
+    "id": "ingredient_013",
+    "name": "Poivre du Sichuan en grains",
+    "category": "Épicerie",
+    "icon": "🌶️"
+  },
+  {
+    "id": "ingredient_014",
+    "name": "Graines de fenouil",
+    "category": "Épicerie",
+    "icon": "🌿"
+  },
+  {
+    "id": "ingredient_015",
+    "name": "Cannelle moulue",
+    "category": "Épicerie",
+    "icon": "🪵"
+  },
+  {
+    "id": "ingredient_016",
+    "name": "Anis moulu",
+    "category": "Épicerie",
+    "icon": "🌱"
+  },
+  {
+    "id": "ingredient_017",
+    "name": "Clous de girofle moulus",
+    "category": "Épicerie",
+    "icon": "🌰"
+  },
+  {
+    "id": "ingredient_018",
+    "name": "Cardamome moulue",
+    "category": "Épicerie",
+    "icon": "🌿"
   }
 ]
