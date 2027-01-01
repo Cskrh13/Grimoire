@@ -106,5 +106,23 @@
     "name": "Cardamome moulue",
     "category": "Épicerie",
     "icon": "🌿"
+  },
+  {
+    "id": "ingredient_019",
+    "name": "Gingembre moulu",
+    "category": "Épicerie",
+    "icon": "🫚"
+  },
+  {
+    "id": "ingredient_020",
+    "name": "Noix de muscade moulue",
+    "category": "Épicerie",
+    "icon": "🌰"
+  },
+  {
+    "id": "ingredient_021",
+    "name": "Poivre moulu",
+    "category": "Épicerie",
+    "icon": "🧂"
   }
 ]
