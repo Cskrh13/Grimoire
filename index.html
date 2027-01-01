@@ -46,9 +46,7 @@
       <div class="analysis-section-title">2. Résultat JSON de l'IA</div>
       <textarea id="analysisJson" class="analysis-json" spellcheck="false" placeholder='Colle ici le JSON retourné par ChatGPT ou Claude…'></textarea>
       <div class="analysis-help">Format attendu : un objet JSON avec <code>ingredients_to_add</code> et <code>recipe_to_add</code>. Les nouveaux ingrédients seront préparés temporairement et ajoutés seulement après confirmation.</div>
-      <label class="analysis-key-label" for="writeKey">4. Clé d'écriture du Worker</label>
-      <input id="writeKey" class="analysis-key" type="password" autocomplete="off" placeholder="WRITE_KEY (non enregistrée dans le navigateur)">
-      <div class="analysis-actions analysis-import-actions"><span id="analysisStatus" class="analysis-status" role="status">La recette sera ajoutée au stockage local après vérification. Utilise « Enregistrer » en haut pour publier sur GitHub.</span><button class="btn btn-gold" id="importAnalysisBtn">✦ Préparer la recette</button></div>
+      <div class="analysis-actions analysis-import-actions"><span id="analysisStatus" class="analysis-status" role="status">La recette sera ajoutée au stockage local après vérification. Utilise « Enregistrer » en haut pour publier toutes les modifications en un seul commit GitHub.</span><button class="btn btn-gold" id="importAnalysisBtn">✦ Préparer la recette</button></div>
     </section>
     <footer><span>LE GRIMOIRE DES SAVEURS</span><span>Un peu de magie, beaucoup de gourmandise.</span></footer>
   </main>

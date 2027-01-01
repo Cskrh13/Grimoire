@@ -1,6 +1,8 @@
 const $ = (id) => document.getElementById(id);
 const STORAGE_KEY = "grimoire-cuisine-v1";
 const PUBLISHED_KEY = "grimoire-cuisine-published-v1";
+const REVISION_KEY = "grimoire-cuisine-remote-revision-v1";
+let remoteRevision = localStorage.getItem(REVISION_KEY) || "";
 const API_URL = "https://grimoire-api.cskrh7.workers.dev/";
 const DEFAULT_CATEGORIES = ["Toutes les recettes","Entrées","Plats principaux","Accompagnements","Desserts","Boissons","Autres"];
 let ingredients = [];
@@ -29,13 +31,18 @@ async function loadData(){
       const remote = await response.json();
       if(!Array.isArray(remote.ingredients) || !Array.isArray(remote.recipes)) throw new Error("La base distante ne contient pas les tableaux attendus.");
       const remoteSnapshot = JSON.stringify({ingredients:remote.ingredients,recipes:remote.recipes});
+      const remoteHead = remote.revision || "";
       const cachedValid = cached && Array.isArray(cached.ingredients) && Array.isArray(cached.recipes);
-      const hasLocalPending = cachedValid && lastPublishedSnapshot && JSON.stringify({ingredients:cached.ingredients,recipes:cached.recipes}) !== lastPublishedSnapshot;
+      const hasLocalPending = cachedValid && (!lastPublishedSnapshot || JSON.stringify({ingredients:cached.ingredients,recipes:cached.recipes}) !== lastPublishedSnapshot);
       if(hasLocalPending){
         ingredients = cached.ingredients; recipes = cached.recipes;
+        // Garder la révision de base du brouillon : le Worker détectera un conflit si le dépôt a changé.
+        remoteRevision = localStorage.getItem(REVISION_KEY) || remoteHead;
         toast("Modifications locales en attente : elles ont été conservées.");
       } else {
         ingredients = remote.ingredients; recipes = remote.recipes;
+        remoteRevision = remoteHead;
+        if (remoteRevision) localStorage.setItem(REVISION_KEY, remoteRevision);
         lastPublishedSnapshot = remoteSnapshot;
         localStorage.setItem(PUBLISHED_KEY, remoteSnapshot);
         saveData();
@@ -196,7 +203,7 @@ $("importFile").onchange=async e=>{const file=e.target.files[0];if(!file)return;
 // --- Analyse de recette et publication sécurisée via le Worker Cloudflare ---
 function buildAnalysisPrompt(){
   const known = ingredients.map(i=>({id:i.id,name:i.name,category:i.category||"Divers"}));
-  return `Tu es un expert en extraction de recettes et en structuration de données JSON.\n\nAnalyse la ou les images de recette que je joins et retourne les données à importer dans mon application « Le Grimoire des Saveurs ».\n\nINGRÉDIENTS DÉJÀ PRÉSENTS DANS L'APPLICATION :\n${JSON.stringify(known,null,2)}\n\nRÈGLES :\n- Réutilise exactement l'identifiant d'un ingrédient existant lorsque son nom correspond.\n- Pour chaque ingrédient absent, ajoute-le dans ingredients_to_add avec un identifiant temporaire unique (new_ingredient_1, new_ingredient_2, etc.), son nom, sa catégorie et une icône emoji.\n- Dans la recette, ingredient_id doit être l'identifiant existant ou l'identifiant temporaire correspondant.\n- N'invente aucune quantité, durée ou information. Mets null lorsqu'une donnée est absente ou illisible.\n- Les temps preparation_time et cooking_time sont exprimés en minutes.\n- Les quantités doivent être numériques lorsque possible et les unités conservées dans unit.\n- Décompose les instructions en étapes ordonnées.\n- Utilise une catégorie parmi Entrées, Plats principaux, Accompagnements, Desserts, Boissons ou Autres.\n- Ne crée qu'une recette par recette visible sur les images.\n\nFORMAT OBLIGATOIRE : retourne UN SEUL objet JSON valide, sans Markdown, sans bloc de code et sans texte avant ou après :\n{\n  "ingredients_to_add": [\n    {"id":"new_ingredient_1","name":"Nom","category":"Légumes","icon":"🥕"}\n  ],\n  "recipe_to_add": [\n    {\n      "name":"Nom de la recette",\n      "category":"Plats principaux",\n      "description":"Description courte",\n      "image":"",\n      "servings":4,\n      "preparation_time":20,\n      "cooking_time":40,\n      "ingredients":[{"ingredient_id":"new_ingredient_1","quantity":200,"unit":"g"}],\n      "steps":[{"description":"Première étape"}]\n    }\n  ]\n}\n\nLes deux propriétés doivent toujours être présentes. Utilise [] lorsqu'il n'y a aucun nouvel ingrédient. N'ajoute pas d'identifiant de recette : l'application le générera automatiquement.`;
+  return `Tu es un expert en extraction de recettes et en structuration de données JSON.\n\nAnalyse la ou les images de recette que je joins et retourne les données à importer dans mon application « Le Grimoire des Saveurs ».\n\nINGRÉDIENTS DÉJÀ PRÉSENTS DANS L'APPLICATION :\n${JSON.stringify(known)}\n\nRÈGLES :\n- Réutilise exactement l'identifiant d'un ingrédient existant lorsque son nom correspond.\n- Pour chaque ingrédient absent, ajoute-le dans ingredients_to_add avec un identifiant temporaire unique (new_ingredient_1, new_ingredient_2, etc.), son nom, sa catégorie et une icône emoji.\n- Dans la recette, ingredient_id doit être l'identifiant existant ou l'identifiant temporaire correspondant.\n- N'invente aucune quantité, durée ou information. Mets null lorsqu'une donnée est absente ou illisible.\n- Les temps preparation_time et cooking_time sont exprimés en minutes.\n- Les quantités doivent être numériques lorsque possible et les unités conservées dans unit.\n- Décompose les instructions en étapes ordonnées.\n- Utilise une catégorie parmi Entrées, Plats principaux, Accompagnements, Desserts, Boissons ou Autres.\n- Ne crée qu'une recette par recette visible sur les images.\n\nFORMAT OBLIGATOIRE : retourne UN SEUL objet JSON valide, sans Markdown, sans bloc de code et sans texte avant ou après :\n{\n  "ingredients_to_add": [\n    {"id":"new_ingredient_1","name":"Nom","category":"Légumes","icon":"🥕"}\n  ],\n  "recipe_to_add": [\n    {\n      "name":"Nom de la recette",\n      "category":"Plats principaux",\n      "description":"Description courte",\n      "image":"",\n      "servings":4,\n      "preparation_time":20,\n      "cooking_time":40,\n      "ingredients":[{"ingredient_id":"new_ingredient_1","quantity":200,"unit":"g"}],\n      "steps":[{"description":"Première étape"}]\n    }\n  ]\n}\n\nLes deux propriétés doivent toujours être présentes. Utilise [] lorsqu'il n'y a aucun nouvel ingrédient. N'ajoute pas d'identifiant de recette : l'application le générera automatiquement.`;
 }
 function refreshAnalysisPrompt(){
   const field=$("analysisPrompt");
@@ -267,42 +274,6 @@ function mergeAnalysisData(baseIngredients, baseRecipes, payload){
   }
   return {ingredients:nextIngredients,recipes:nextRecipes};
 }
-async function importAnalysis(){
-  const button=$("importAnalysisBtn");
-  const key=$("writeKey").value.trim();
-  if(!key){toast("Saisissez la WRITE_KEY de votre Worker.");$("writeKey").focus();return;}
-  let payload;
-  try{payload=parseAnalysisPayload($("analysisJson").value);}catch(err){toast(err.message||"JSON invalide.");return;}
-  button.disabled=true;button.textContent="Importation…";$("analysisStatus").textContent="Vérification de la base GitHub…";
-  try{
-    let baseI=ingredients,baseR=recipes;
-    const read=await fetch(API_URL,{cache:"no-store"});
-    if(read.ok){
-      const remote=await read.json();
-      if(!Array.isArray(remote.ingredients)||!Array.isArray(remote.recipes)) throw new Error("La réponse du Worker ne contient pas ingredients et recipes.");
-      baseI=remote.ingredients;baseR=remote.recipes;
-    }else if(read.status!==404){
-      throw new Error(`Lecture de la base distante impossible (${read.status}). Vérifie l'URL et les réglages CORS du Worker.`);
-    }
-    const merged=mergeAnalysisData(baseI,baseR,payload);
-    $("analysisStatus").textContent="Publication sur GitHub en cours…";
-    const write=await fetch(API_URL,{method:"PUT",headers:{"Content-Type":"application/json","X-Write-Key":key},body:JSON.stringify(merged)});
-    let result={};try{result=await write.json();}catch{}
-    if(!write.ok) throw new Error(result.error||`Échec de l'écriture (${write.status}).`);
-    ingredients=merged.ingredients;recipes=merged.recipes;selectedRecipeId=recipes[recipes.length-1]?.id||null;
-    saveData();renderAll();refreshAnalysisPrompt();
-    $("analysisJson").value="";$("writeKey").value="";
-    const count=payload.recipe_to_add.length;
-    $("analysisStatus").textContent=`Publication réussie : ${count} recette${count>1?"s":""} et ${merged.ingredients.length-baseI.length} nouvel ingrédient ajouté.`;
-    toast("Recette(s) importée(s) et publiée(s) sur GitHub !");
-  }catch(err){
-    console.error(err);
-    $("analysisStatus").textContent=err.message||"L'importation a échoué.";
-    toast(err.message||"Impossible d'importer la recette.");
-  }finally{
-    button.disabled=false;button.textContent="✦ Importer la recette";
-  }
-}
 function showLibrary(){
   $("analysisPanel").hidden=true; $("libraryView").hidden=false;
   $("analysisTabBtn").setAttribute("aria-pressed","false");
@@ -317,17 +288,19 @@ $("analysisTabBtn").onclick=()=>$("analysisPanel").hidden?showAnalysis():showLib
 $("backToLibraryBtn").onclick=showLibrary;
 async function publishAllData(){
   if(!hasUnsavedChanges()){toast("Tout est déjà enregistré sur GitHub.");return;}
-  const key=$("writeKey").value.trim()||prompt("Saisis la clé d'écriture du Grimoire (WRITE_KEY) :");
+  const key=prompt("Saisis la clé d'écriture du Grimoire (WRITE_KEY) :");
   if(!key)return;
   isPublishing=true;updateSaveButton();
   const button=$("publishBtn"); const previous=button.innerHTML; button.textContent="Publication…";
   try{
-    const response=await fetch(API_URL,{method:"PUT",headers:{"Content-Type":"application/json","X-Write-Key":key},body:JSON.stringify({ingredients,recipes})});
+    const response=await fetch(API_URL,{method:"PUT",headers:{"Content-Type":"application/json","X-Write-Key":key},body:JSON.stringify({ingredients,recipes,expected_revision:remoteRevision})});
     let result={};try{result=await response.json();}catch{}
     if(!response.ok)throw new Error(result.error||`Échec de l'enregistrement (${response.status}).`);
     lastPublishedSnapshot=JSON.stringify({ingredients,recipes});
     localStorage.setItem(PUBLISHED_KEY,lastPublishedSnapshot);
-    $("writeKey").value=""; updateSaveButton();
+    remoteRevision=result.revision || remoteRevision;
+    if(remoteRevision) localStorage.setItem(REVISION_KEY,remoteRevision);
+    updateSaveButton();
     toast("Toutes les modifications ont été publiées sur GitHub.");
   }catch(error){toast(error.message||"Publication impossible. Les données restent dans le stockage local.");}
   finally{isPublishing=false;updateSaveButton();if(button)button.innerHTML=previous;updateSaveButton();}
@@ -337,6 +310,6 @@ $("copyPromptBtn").onclick=async()=>{
   try{await navigator.clipboard.writeText($("analysisPrompt").value);toast("Prompt copié.");}
   catch{$("analysisPrompt").select();document.execCommand("copy");toast("Prompt copié.");}
 };
-$("importAnalysisBtn").onclick=importAnalysis;
+// L'ajout depuis l'IA est géré par analysis-review.js et reste strictement local.
 
 loadData();

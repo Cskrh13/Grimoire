@@ -10,18 +10,21 @@ Petit site de recettes inspiré de l'ambiance des interfaces de métiers fantasy
 4. Sélectionnez la branche `main` et le dossier `/ (root)`, puis enregistrez.
 5. GitHub Pages publiera le site à l'adresse indiquée dans cette section.
 
-## Données et sauvegarde
+## Données, brouillons locaux et publication groupée
 
-- `ingredients.json` contient le catalogue initial des ingrédients.
-- `recipes.json` contient les recettes initiales.
-- Au premier chargement, le navigateur lit ces deux fichiers.
-- Ensuite, les modifications sont enregistrées dans `localStorage` du navigateur.
-- Utilisez **Exporter** pour télécharger une sauvegarde JSON complète.
-- Utilisez **Importer** pour restaurer une sauvegarde.
+- `ingredients.json` et `recipes.json` sont les fichiers de référence du dépôt.
+- Au chargement, le site lit la version distante par le Worker et récupère sa révision Git (`revision`).
+- Chaque ajout, modification ou suppression est sauvegardé immédiatement dans le `localStorage` du navigateur. Aucune écriture GitHub n'est déclenchée par ces actions.
+- L'import d'une recette issue de l'IA passe par un aperçu de validation, puis rejoint uniquement le brouillon local.
+- Le bouton **Enregistrer** en haut de la page envoie l'ensemble des deux tableaux au Worker. Le Worker crée les deux blobs, un arbre et **un seul commit Git**, puis déplace la branche `main`.
+- La publication utilise la révision Git chargée au départ. Si le dépôt a changé entre-temps, le Worker renvoie un conflit HTTP 409 et conserve les données locales : aucune modification distante n'est écrasée silencieusement.
+- **Exporter** produit une sauvegarde JSON locale ; **Importer** remplace le brouillon local après confirmation.
 
-**Publication via Cloudflare Worker :** l'onglet « Analyse recette » permet de coller le JSON produit par ChatGPT ou Claude, puis de publier la recette dans GitHub via le Worker Cloudflare. Le Worker fourni écrit dans un fichier combiné `grimoire.json` contenant les tableaux `ingredients` et `recipes` (il ne modifie pas séparément `ingredients.json` et `recipes.json`). Le site lit ce fichier distant en priorité lorsqu'il est disponible.
+### Configuration Cloudflare
 
-Avant utilisation, configurez dans le Worker `OWNER`, `REPO` et `ALLOWED_ORIGIN` avec le propriétaire, le dépôt et l'origine exacte de votre site GitHub Pages. Conservez `GITHUB_TOKEN` et `WRITE_KEY` dans les secrets Cloudflare. La clé `WRITE_KEY` est demandée dans l'onglet au moment de l'importation et n'est pas enregistrée dans le navigateur.
+Déployer `worker.js` comme Cloudflare Worker, puis configurer les secrets `GITHUB_TOKEN` (droits de lecture et d'écriture sur le dépôt) et `WRITE_KEY` (clé demandée au moment de publier). Vérifier `OWNER`, `REPO`, `BRANCH` et `ALLOWED_ORIGIN` en tête du fichier. Le Worker doit être redéployé après remplacement de son code.
+
+La clé `WRITE_KEY` est demandée uniquement lors de la publication et n'est jamais stockée dans `localStorage`. Les modifications restent dans le navigateur tant qu'elles ne sont pas publiées ou exportées : utiliser **Exporter** pour en garder une copie portable.
 
 ## Personnalisation
 
