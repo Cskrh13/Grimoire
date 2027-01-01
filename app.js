@@ -286,9 +286,21 @@ function showAnalysis(){
 }
 $("analysisTabBtn").onclick=()=>$("analysisPanel").hidden?showAnalysis():showLibrary();
 $("backToLibraryBtn").onclick=showLibrary;
+function requestWriteKey(){
+  const dialog=$("writeKeyDialog"), form=$("writeKeyForm"), input=$("writeKeyInput");
+  if(!dialog || !form || !input){toast("Fenêtre de sécurité introuvable. Recharge la page.");return Promise.resolve(null);}
+  input.value=""; dialog.showModal(); input.focus();
+  return new Promise(resolve=>{
+    let settled=false;
+    const finish=value=>{if(settled)return;settled=true;form.removeEventListener("submit",onSubmit);$("cancelWriteKey").removeEventListener("click",onCancel);$("cancelWriteKey2").removeEventListener("click",onCancel);dialog.removeEventListener("cancel",onDialogCancel);if(dialog.open)dialog.close();resolve(value);};
+    const onSubmit=e=>{e.preventDefault();const value=input.value.trim();if(!value){input.setCustomValidity("La clé d’écriture est obligatoire.");input.reportValidity();return;}input.setCustomValidity("");finish(value);};
+    const onCancel=()=>finish(null); const onDialogCancel=()=>finish(null);
+    form.addEventListener("submit",onSubmit);$("cancelWriteKey").addEventListener("click",onCancel);$("cancelWriteKey2").addEventListener("click",onCancel);dialog.addEventListener("cancel",onDialogCancel);
+  });
+}
 async function publishAllData(){
-  if(!hasUnsavedChanges()){toast("Tout est déjà enregistré sur GitHub.");return;}
-  const key=prompt("Saisis la clé d'écriture du Grimoire (WRITE_KEY) :");
+  if(!hasUnsavedChanges()){toast("Aucune modification en attente : le Grimoire est déjà à jour.");return;}
+  const key=await requestWriteKey();
   if(!key)return;
   isPublishing=true;updateSaveButton();
   const button=$("publishBtn"); const previous=button.innerHTML; button.textContent="Publication…";

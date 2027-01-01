@@ -75,6 +75,24 @@
     <form id="ingredientForm" method="dialog"><div class="modal-head"><div><div class="eyebrow">Le garde-manger</div><h2>Ingrédients</h2></div><button type="button" class="close-btn" data-close="ingredientDialog">×</button></div><p class="modal-intro">Un ingrédient est créé une seule fois, puis réutilisé dans toutes les recettes.</p><div class="inline-create"><input id="newIngredientName" placeholder="Nom de l'ingrédient" required><input id="newIngredientIcon" placeholder="Icône" value="✦" maxlength="4" aria-label="Icône"><button class="btn btn-gold" type="submit">Ajouter</button></div><div id="ingredientCatalog" class="ingredient-catalog"></div></form>
   </dialog>
   <dialog id="cookDialog" class="modal cook-modal"><div class="modal-head"><div><div class="eyebrow">En cuisine</div><h2 id="cookTitle">Préparation</h2></div><button type="button" class="close-btn" data-close="cookDialog">×</button></div><div class="cook-progress"><div id="cookProgressFill"></div></div><div class="cook-step-number" id="cookStepNumber">ÉTAPE 1</div><p class="cook-instruction" id="cookInstruction"></p><div class="cook-controls"><button class="btn btn-dark" id="cookPrev">← Précédent</button><button class="btn btn-gold" id="cookNext">Étape suivante →</button></div></dialog>
+
+  <dialog id="writeKeyDialog" class="modal small-modal">
+    <form id="writeKeyForm">
+      <div class="modal-head">
+        <div><div class="eyebrow">Publication sécurisée</div><h2>Enregistrer sur GitHub</h2></div>
+        <button type="button" class="close-btn" id="cancelWriteKey" aria-label="Fermer">×</button>
+      </div>
+      <p class="modal-intro">Saisis la clé d’écriture <strong>WRITE_KEY</strong> configurée dans les secrets de ton Cloudflare Worker. Ce n’est pas le token GitHub.</p>
+      <label class="field full">Clé d’écriture
+        <input id="writeKeyInput" type="password" autocomplete="off" required placeholder="Saisir WRITE_KEY">
+      </label>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-ghost" id="cancelWriteKey2">Annuler</button>
+        <button type="submit" class="btn btn-gold">Publier les modifications</button>
+      </div>
+    </form>
+  </dialog>
+
   <div id="toast" class="toast" role="status"></div>
   <script src="app.js"></script>
   <script src="analysis-review.js"></script>
