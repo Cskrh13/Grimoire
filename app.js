@@ -1,5 +1,6 @@
 const $ = (id) => document.getElementById(id);
 const STORAGE_KEY = "grimoire-cuisine-v1";
+const PUBLISHED_KEY = "grimoire-cuisine-published-v1";
 const API_URL = "https://grimoire-api.cskrh7.workers.dev/";
 const DEFAULT_CATEGORIES = ["Toutes les recettes","Entrées","Plats principaux","Accompagnements","Desserts","Boissons","Autres"];
 let ingredients = [];
@@ -10,46 +11,75 @@ let favoritesOnly = false;
 let cookRecipe = null;
 let cookStep = 0;
 let toastTimer;
+let lastPublishedSnapshot = "";
+let isPublishing = false;
 
 async function loadData(){
-  // La base distante est prioritaire lorsqu'elle est initialisée.
+  // Restaurer d'abord le cache local : il peut contenir des changements non publiés.
+  let cached = null;
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved) cached = JSON.parse(saved);
+    lastPublishedSnapshot = localStorage.getItem(PUBLISHED_KEY) || "";
+  } catch (err) { console.warn("Cache local illisible :", err); }
+
   try{
     const response = await fetch(API_URL, { cache: "no-store" });
     if(response.ok){
       const remote = await response.json();
-      if(Array.isArray(remote.ingredients) && Array.isArray(remote.recipes)){
-        ingredients = remote.ingredients;
-        recipes = remote.recipes;
+      if(!Array.isArray(remote.ingredients) || !Array.isArray(remote.recipes)) throw new Error("La base distante ne contient pas les tableaux attendus.");
+      const remoteSnapshot = JSON.stringify({ingredients:remote.ingredients,recipes:remote.recipes});
+      const cachedValid = cached && Array.isArray(cached.ingredients) && Array.isArray(cached.recipes);
+      const hasLocalPending = cachedValid && lastPublishedSnapshot && JSON.stringify({ingredients:cached.ingredients,recipes:cached.recipes}) !== lastPublishedSnapshot;
+      if(hasLocalPending){
+        ingredients = cached.ingredients; recipes = cached.recipes;
+        toast("Modifications locales en attente : elles ont été conservées.");
+      } else {
+        ingredients = remote.ingredients; recipes = remote.recipes;
+        lastPublishedSnapshot = remoteSnapshot;
+        localStorage.setItem(PUBLISHED_KEY, remoteSnapshot);
         saveData();
-        selectedRecipeId = recipes[0]?.id || null;
-        renderAll();
-        refreshAnalysisPrompt();
-        return;
       }
-      throw new Error("La base distante ne contient pas les tableaux attendus.");
+      selectedRecipeId = recipes[0]?.id || null;
+      renderAll(); refreshAnalysisPrompt(); updateSaveButton();
+      return;
     }
     if(response.status !== 404) throw new Error(`API indisponible (${response.status}).`);
   }catch(err){
     console.warn("Lecture distante impossible, utilisation des données locales :", err);
   }
-  try{
-    const saved = localStorage.getItem(STORAGE_KEY);
-    if(saved){ const parsed=JSON.parse(saved); ingredients=parsed.ingredients||[]; recipes=parsed.recipes||[]; }
-    else {
+
+  if(cached && Array.isArray(cached.ingredients) && Array.isArray(cached.recipes)){
+    ingredients = cached.ingredients; recipes = cached.recipes;
+  } else {
+    try{
       const [i,r]=await Promise.all([fetch("ingredients.json"),fetch("recipes.json")]);
       if(!i.ok||!r.ok) throw new Error("Fichiers de départ introuvables");
-      ingredients=await i.json(); recipes=await r.json(); saveData();
+      ingredients=await i.json(); recipes=await r.json();
+      lastPublishedSnapshot=JSON.stringify({ingredients,recipes});
+      localStorage.setItem(PUBLISHED_KEY,lastPublishedSnapshot); saveData();
+    }catch(err){
+      console.error(err); ingredients=[]; recipes=[];
+      toast("Impossible de charger les données. Vérifiez les fichiers JSON.");
     }
-  }catch(err){
-    console.error(err);
-    ingredients = []; recipes = [];
-    toast("Impossible de charger les données. Vérifiez les fichiers JSON.");
   }
   selectedRecipeId = recipes[0]?.id || null;
-  renderAll();
-  refreshAnalysisPrompt();
+  renderAll(); refreshAnalysisPrompt(); updateSaveButton();
 }
-function saveData(){localStorage.setItem(STORAGE_KEY,JSON.stringify({version:1,ingredients,recipes},null,2));}
+function saveData(){
+  localStorage.setItem(STORAGE_KEY,JSON.stringify({version:1,ingredients,recipes},null,2));
+  updateSaveButton();
+}
+function hasUnsavedChanges(){return !lastPublishedSnapshot || JSON.stringify({ingredients,recipes})!==lastPublishedSnapshot;}
+function updateSaveButton(){
+  const button=$("publishBtn"); if(!button)return;
+  const dirty=hasUnsavedChanges();
+  button.classList.toggle("btn-gold",dirty);
+  button.classList.toggle("btn-ghost",!dirty);
+  button.innerHTML=dirty?`⇧ <span>Enregistrer les modifications</span>`:`✓ <span>À jour</span>`;
+  button.title=dirty?"Publier les modifications locales sur GitHub":"Aucune modification à publier";
+  button.disabled=!dirty||isPublishing;
+}
 function id(prefix){return prefix+"_"+Date.now().toString(36)+"_"+Math.random().toString(36).slice(2,7);}
 function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function ingredientById(i){return ingredients.find(x=>x.id===i);}
@@ -273,14 +303,36 @@ async function importAnalysis(){
     button.disabled=false;button.textContent="✦ Importer la recette";
   }
 }
-$("analysisTabBtn").onclick=()=>{
-  const open=$("analysisPanel").hidden;
-  $("analysisPanel").hidden=!open;
-  $("libraryView").hidden=open;
-  $("analysisTabBtn").setAttribute("aria-pressed",String(open));
-  $("analysisTabBtn").classList.toggle("btn-gold",open);
-  if(open) refreshAnalysisPrompt();
-};
+function showLibrary(){
+  $("analysisPanel").hidden=true; $("libraryView").hidden=false;
+  $("analysisTabBtn").setAttribute("aria-pressed","false");
+  $("analysisTabBtn").classList.remove("btn-gold");
+}
+function showAnalysis(){
+  $("analysisPanel").hidden=false; $("libraryView").hidden=true;
+  $("analysisTabBtn").setAttribute("aria-pressed","true");
+  $("analysisTabBtn").classList.add("btn-gold"); refreshAnalysisPrompt();
+}
+$("analysisTabBtn").onclick=()=>$("analysisPanel").hidden?showAnalysis():showLibrary();
+$("backToLibraryBtn").onclick=showLibrary;
+async function publishAllData(){
+  if(!hasUnsavedChanges()){toast("Tout est déjà enregistré sur GitHub.");return;}
+  const key=$("writeKey").value.trim()||prompt("Saisis la clé d'écriture du Grimoire (WRITE_KEY) :");
+  if(!key)return;
+  isPublishing=true;updateSaveButton();
+  const button=$("publishBtn"); const previous=button.innerHTML; button.textContent="Publication…";
+  try{
+    const response=await fetch(API_URL,{method:"PUT",headers:{"Content-Type":"application/json","X-Write-Key":key},body:JSON.stringify({ingredients,recipes})});
+    let result={};try{result=await response.json();}catch{}
+    if(!response.ok)throw new Error(result.error||`Échec de l'enregistrement (${response.status}).`);
+    lastPublishedSnapshot=JSON.stringify({ingredients,recipes});
+    localStorage.setItem(PUBLISHED_KEY,lastPublishedSnapshot);
+    $("writeKey").value=""; updateSaveButton();
+    toast("Toutes les modifications ont été publiées sur GitHub.");
+  }catch(error){toast(error.message||"Publication impossible. Les données restent dans le stockage local.");}
+  finally{isPublishing=false;updateSaveButton();if(button)button.innerHTML=previous;updateSaveButton();}
+}
+$("publishBtn").onclick=publishAllData;
 $("copyPromptBtn").onclick=async()=>{
   try{await navigator.clipboard.writeText($("analysisPrompt").value);toast("Prompt copié.");}
   catch{$("analysisPrompt").select();document.execCommand("copy");toast("Prompt copié.");}

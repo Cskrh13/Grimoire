@@ -16,6 +16,7 @@
       <div class="brand-mark" aria-hidden="true">✦</div>
       <div class="brand"><div class="eyebrow">Le grimoire des saveurs</div><h1>Cuisine</h1></div>
       <div class="top-actions">
+        <button class="btn btn-gold" id="publishBtn" title="Publier les modifications locales sur GitHub" disabled>⇧ <span>Enregistrer</span></button>
         <button class="btn btn-ghost" id="exportBtn" title="Exporter les données">⇩ <span>Exporter</span></button>
         <button class="btn btn-ghost" id="importBtn" title="Importer une sauvegarde">⇧ <span>Importer</span></button>
         <input type="file" id="importFile" accept="application/json,.json" hidden>
@@ -37,7 +38,7 @@
       </section>
     </div>
     <section id="analysisPanel" class="analysis-panel panel" hidden>
-      <div class="panel-heading"><span>✦ Analyse recette</span><span class="muted">Importation assistée par IA</span></div>
+      <div class="panel-heading"><span>✦ Analyse recette</span><button type="button" class="btn btn-dark" id="backToLibraryBtn">← Fenêtre principale</button></div>
       <p class="analysis-intro">Copie ce prompt dans ChatGPT ou Claude avec la photo de ta recette. Colle ensuite le JSON obtenu dans la zone ci-dessous. Tu pourras vérifier et corriger la recette avant de l'enregistrer.</p>
       <div class="analysis-section-title">1. Prompt à envoyer à l'IA</div>
       <textarea id="analysisPrompt" class="analysis-prompt" readonly></textarea>
@@ -47,7 +48,7 @@
       <div class="analysis-help">Format attendu : un objet JSON avec <code>ingredients_to_add</code> et <code>recipe_to_add</code>. Les nouveaux ingrédients seront préparés temporairement et ajoutés seulement après confirmation.</div>
       <label class="analysis-key-label" for="writeKey">4. Clé d'écriture du Worker</label>
       <input id="writeKey" class="analysis-key" type="password" autocomplete="off" placeholder="WRITE_KEY (non enregistrée dans le navigateur)">
-      <div class="analysis-actions analysis-import-actions"><span id="analysisStatus" class="analysis-status" role="status">La recette sera d'abord affichée pour vérification. Rien ne sera enregistré sans confirmation.</span><button class="btn btn-gold" id="importAnalysisBtn">✦ Préparer la recette</button></div>
+      <div class="analysis-actions analysis-import-actions"><span id="analysisStatus" class="analysis-status" role="status">La recette sera ajoutée au stockage local après vérification. Utilise « Enregistrer » en haut pour publier sur GitHub.</span><button class="btn btn-gold" id="importAnalysisBtn">✦ Préparer la recette</button></div>
     </section>
     <footer><span>LE GRIMOIRE DES SAVEURS</span><span>Un peu de magie, beaucoup de gourmandise.</span></footer>
   </main>

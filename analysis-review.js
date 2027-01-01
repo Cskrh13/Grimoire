@@ -14,7 +14,7 @@
     panel.style.cssText = "margin-top:18px;padding:16px;border:1px solid #9a743c;border-radius:6px;background:#17100b";
     const keyLabel = document.querySelector('label[for="writeKey"]');
     $("analysisJson").parentNode.insertBefore(panel, keyLabel || $("analysisJson").nextSibling);
-    panel.innerHTML = `<div class="analysis-section-title">3. Vérifier et corriger la recette</div><p class="analysis-help">Ces modifications sont provisoires. Rien n'est envoyé à GitHub avant ta confirmation.</p><div id="analysisReviewForms"></div><div class="analysis-actions" style="gap:10px;flex-wrap:wrap;margin-top:14px"><button type="button" class="btn btn-dark" id="cancelAnalysisReview">← Revenir au JSON</button><button type="button" class="btn btn-gold" id="confirmAnalysisReview">✓ Confirmer et enregistrer</button></div>`;
+    panel.innerHTML = `<div class="analysis-section-title">3. Vérifier et corriger la recette</div><p class="analysis-help">Vérifie les informations : elles seront ajoutées au stockage local. La publication sur GitHub se fait ensuite avec le bouton « Enregistrer » en haut.</p><div id="analysisReviewForms"></div><div class="analysis-actions" style="gap:10px;flex-wrap:wrap;margin-top:14px"><button type="button" class="btn btn-dark" id="cancelAnalysisReview">← Revenir au JSON</button><button type="button" class="btn btn-gold" id="confirmAnalysisReview">✓ Ajouter au grimoire</button></div>`;
     $("cancelAnalysisReview").onclick = () => { pending = null; panel.hidden = true; $("importAnalysisBtn").hidden = false; $("analysisStatus").textContent = "Aperçu annulé. Le JSON est conservé pour correction."; };
     $("confirmAnalysisReview").onclick = publish;
     return panel;
@@ -85,18 +85,9 @@
       const payload = parseAnalysisPayload($("analysisJson").value);
       $("analysisStatus").textContent = "Préparation de l'aperçu…";
       button.disabled = true;
-      let baseI = ingredients, baseR = recipes;
-      const response = await fetch(API_URL, {cache:"no-store"});
-      if (!response.ok) throw new Error(`Lecture de la base impossible (${response.status}).`);
-      const remote = await response.json();
-      if (!Array.isArray(remote.ingredients) || !Array.isArray(remote.recipes)) throw new Error("Réponse du Worker invalide.");
-      baseI = remote.ingredients; baseR = remote.recipes;
+      const baseI = ingredients, baseR = recipes;
       const merged = mergeAnalysisData(baseI, baseR, payload);
-      // Les tableaux locaux sont synchronisés avec la base lue, sans sauvegarde ni publication.
       pending = merged;
-      // Les nouvelles recettes sont repérées par rapport à la base distante utilisée.
-      pendingBaseRecipeCount = baseR.length;
-      pendingBaseIngredients = baseI;
       showPreviewAgainstBase(merged, baseR.length);
     } catch (error) {
       $("analysisStatus").textContent = error.message || "Impossible de préparer l'aperçu.";
@@ -114,28 +105,22 @@
   }
   let pendingOriginalRecipeCount = 0;
 
-  async function publish() {
-    const key = $("writeKey").value.trim();
-    if (!key) { toast("Saisis la clé WRITE_KEY pour enregistrer."); $("writeKey").focus(); return; }
+  function publish() {
     const button = $("confirmAnalysisReview");
     try {
       const edited = collectEdits();
-      button.disabled = true; button.textContent = "Enregistrement…";
-      $("analysisStatus").textContent = "Enregistrement confirmé : publication sur GitHub…";
-      const response = await fetch(API_URL, {method:"PUT", headers:{"Content-Type":"application/json","X-Write-Key":key}, body:JSON.stringify(edited)});
-      let result = {}; try { result = await response.json(); } catch {}
-      if (!response.ok) throw new Error(result.error || `Échec de l'enregistrement (${response.status}).`);
       ingredients = edited.ingredients; recipes = edited.recipes;
       selectedRecipeId = recipes[recipes.length - 1]?.id || null;
       saveData(); renderAll(); refreshAnalysisPrompt();
-      $("analysisJson").value = ""; $("writeKey").value = "";
+      const count = recipes.length - pendingOriginalRecipeCount;
+      $("analysisJson").value = "";
       pending = null; $("analysisReviewPanel").hidden = true; $("importAnalysisBtn").hidden = false;
-      $("analysisStatus").textContent = "Recette(s) enregistrée(s) avec succès sur GitHub.";
-      toast("Recette(s) enregistrée(s) !");
+      $("analysisStatus").textContent = `${count} recette(s) ajoutée(s) localement. Clique sur « Enregistrer » en haut pour publier sur GitHub.`;
+      toast("Recette(s) ajoutée(s) au grimoire local.");
     } catch (error) {
-      $("analysisStatus").textContent = error.message || "L'enregistrement a échoué.";
-      toast(error.message || "Impossible d'enregistrer.");
-    } finally { button.disabled = false; button.textContent = "✓ Confirmer et enregistrer"; }
+      $("analysisStatus").textContent = error.message || "Impossible d'ajouter la recette.";
+      toast(error.message || "Erreur de préparation.");
+    }
   }
 
   // Remplace l'ancien enregistrement direct par une préparation d'aperçu.
