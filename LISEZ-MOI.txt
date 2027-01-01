@@ -1,12 +1,9 @@
-INSTALLATION DU WORKER — LE GRIMOIRE DES SAVEURS
+MISE A JOUR — APERCU AVANT ENREGISTREMENT
 
-Ce ZIP contient worker.js.
+Ce paquet contient :
+- index.html mis à jour
+- analysis-review.js (nouvelle étape d'aperçu et de correction)
 
-IMPORTANT :
-Cloudflare Worker ne se lance pas en téléversant un ZIP dans ChatGPT.
-Le fichier worker.js doit être copié dans l’éditeur de code du Worker
-grimoire-api sur Cloudflare, puis publié avec Deploy.
+Installation : dans le dépôt GitHub Cskrh13/Grimoire, remplacez index.html par celui du ZIP et ajoutez analysis-review.js à la racine (au même niveau que app.js). Ne remplacez pas app.js, les fichiers JSON ou worker.js.
 
-Le ZIP sert uniquement à transporter ou archiver le fichier.
-Conservez les secrets GITHUB_TOKEN et WRITE_KEY dans Cloudflare.
-Ne partagez jamais leurs valeurs.
+Le bouton « Préparer la recette » construit un aperçu modifiable. La publication sur GitHub n'a lieu qu'après clic sur « Confirmer et enregistrer » et saisie de WRITE_KEY.

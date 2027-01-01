@@ -14,10 +14,7 @@
   <main class="app-shell">
     <header class="topbar">
       <div class="brand-mark" aria-hidden="true">✦</div>
-      <div class="brand">
-        <div class="eyebrow">Le grimoire des saveurs</div>
-        <h1>Cuisine</h1>
-      </div>
+      <div class="brand"><div class="eyebrow">Le grimoire des saveurs</div><h1>Cuisine</h1></div>
       <div class="top-actions">
         <button class="btn btn-ghost" id="exportBtn" title="Exporter les données">⇩ <span>Exporter</span></button>
         <button class="btn btn-ghost" id="importBtn" title="Importer une sauvegarde">⇧ <span>Importer</span></button>
@@ -26,65 +23,34 @@
         <button class="btn btn-gold" id="addRecipeBtn">＋ Ajouter une recette</button>
       </div>
     </header>
-
     <div id="libraryView">
-    <section class="progress-row">
-      <span class="progress-label">RECETTES DU GRIMOIRE</span>
-      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
-      <span class="progress-count" id="progressCount">0 recettes</span>
-    </section>
-
-    <section class="toolbar">
-      <label class="search-wrap"><span>⌕</span><input id="searchInput" type="search" placeholder="Rechercher une recette ou un ingrédient…"></label>
-      <button class="btn btn-dark" id="ingredientBtn">⚗ Ingrédients</button>
-      <button class="btn btn-dark" id="favoritesBtn" aria-pressed="false">☆ Favoris</button>
-    </section>
-
-    <section class="workbench">
-      <aside class="sidebar panel">
-        <div class="panel-heading"><span>Répertoire</span><span class="ornament">◆</span></div>
-        <div class="category-list" id="categoryList"></div>
-        <div class="sidebar-note">« Les meilleures aventures commencent autour d’une table. »</div>
-      </aside>
-
-      <section class="recipe-panel panel">
-        <div class="panel-heading"><span id="listHeading">Toutes les recettes</span><span class="muted" id="recipeCount"></span></div>
-        <div id="recipeList" class="recipe-list"></div>
-        <div id="emptyState" class="empty-state" hidden>
-          <div class="empty-icon">✧</div><h2>Aucune recette trouvée</h2>
-          <p>Essayez une autre recherche ou ajoutez une nouvelle recette au grimoire.</p>
-        </div>
+      <section class="progress-row"><span class="progress-label">RECETTES DU GRIMOIRE</span><div class="progress-track"><div class="progress-fill" id="progressFill"></div></div><span class="progress-count" id="progressCount">0 recettes</span></section>
+      <section class="toolbar">
+        <label class="search-wrap"><span>⌕</span><input id="searchInput" type="search" placeholder="Rechercher une recette ou un ingrédient…"></label>
+        <button class="btn btn-dark" id="ingredientBtn">⚗ Ingrédients</button>
+        <button class="btn btn-dark" id="favoritesBtn" aria-pressed="false">☆ Favoris</button>
       </section>
-
-      <section class="detail-panel panel" id="detailPanel">
-        <div id="recipeDetail" class="recipe-detail">
-          <div class="welcome-art">✦</div>
-          <h2>Bienvenue au grimoire</h2>
-          <p>Sélectionnez une recette dans le répertoire pour découvrir ses composants et ses étapes de préparation.</p>
-        </div>
+      <section class="workbench">
+        <aside class="sidebar panel"><div class="panel-heading"><span>Répertoire</span><span class="ornament">◆</span></div><div class="category-list" id="categoryList"></div><div class="sidebar-note">« Les meilleures aventures commencent autour d’une table. »</div></aside>
+        <section class="recipe-panel panel"><div class="panel-heading"><span id="listHeading">Toutes les recettes</span><span class="muted" id="recipeCount"></span></div><div id="recipeList" class="recipe-list"></div><div id="emptyState" class="empty-state" hidden><div class="empty-icon">✧</div><h2>Aucune recette trouvée</h2><p>Essayez une autre recherche ou ajoutez une nouvelle recette au grimoire.</p></div></section>
+        <section class="detail-panel panel" id="detailPanel"><div id="recipeDetail" class="recipe-detail"><div class="welcome-art">✦</div><h2>Bienvenue au grimoire</h2><p>Sélectionnez une recette dans le répertoire pour découvrir ses composants et ses étapes de préparation.</p></div></section>
       </section>
-    </section>
     </div>
-
     <section id="analysisPanel" class="analysis-panel panel" hidden>
       <div class="panel-heading"><span>✦ Analyse recette</span><span class="muted">Importation assistée par IA</span></div>
-      <p class="analysis-intro">Copie ce prompt dans ChatGPT ou Claude avec la photo de ta recette. Colle ensuite le JSON obtenu dans la zone ci-dessous pour l'ajouter au Grimoire.</p>
+      <p class="analysis-intro">Copie ce prompt dans ChatGPT ou Claude avec la photo de ta recette. Colle ensuite le JSON obtenu dans la zone ci-dessous. Tu pourras vérifier et corriger la recette avant de l'enregistrer.</p>
       <div class="analysis-section-title">1. Prompt à envoyer à l'IA</div>
       <textarea id="analysisPrompt" class="analysis-prompt" readonly></textarea>
       <div class="analysis-actions"><button class="btn btn-gold" id="copyPromptBtn">⧉ Copier le prompt</button></div>
       <div class="analysis-section-title">2. Résultat JSON de l'IA</div>
       <textarea id="analysisJson" class="analysis-json" spellcheck="false" placeholder='Colle ici le JSON retourné par ChatGPT ou Claude…'></textarea>
-      <div class="analysis-help">Format attendu : un objet JSON avec <code>ingredients_to_add</code> et <code>recipe_to_add</code>. Les nouveaux ingrédients seront créés automatiquement et les ingrédients déjà connus seront réutilisés.</div>
-      <label class="analysis-key-label" for="writeKey">3. Clé d'écriture du Worker</label>
+      <div class="analysis-help">Format attendu : un objet JSON avec <code>ingredients_to_add</code> et <code>recipe_to_add</code>. Les nouveaux ingrédients seront préparés temporairement et ajoutés seulement après confirmation.</div>
+      <label class="analysis-key-label" for="writeKey">4. Clé d'écriture du Worker</label>
       <input id="writeKey" class="analysis-key" type="password" autocomplete="off" placeholder="WRITE_KEY (non enregistrée dans le navigateur)">
-      <div class="analysis-actions analysis-import-actions">
-        <span id="analysisStatus" class="analysis-status" role="status">Les données seront publiées dans grimoire.json sur GitHub.</span>
-        <button class="btn btn-gold" id="importAnalysisBtn">✦ Importer la recette</button>
-      </div>
+      <div class="analysis-actions analysis-import-actions"><span id="analysisStatus" class="analysis-status" role="status">La recette sera d'abord affichée pour vérification. Rien ne sera enregistré sans confirmation.</span><button class="btn btn-gold" id="importAnalysisBtn">✦ Préparer la recette</button></div>
     </section>
     <footer><span>LE GRIMOIRE DES SAVEURS</span><span>Un peu de magie, beaucoup de gourmandise.</span></footer>
   </main>
-
   <dialog id="recipeDialog" class="modal">
     <form id="recipeForm" method="dialog">
       <div class="modal-head"><div><div class="eyebrow">Nouvelle création</div><h2 id="recipeDialogTitle">Ajouter une recette</h2></div><button type="button" class="close-btn" data-close="recipeDialog">×</button></div>
@@ -101,34 +67,17 @@
       <div class="section-title"><span>Composants</span><button type="button" class="text-btn" id="newIngredientInline">＋ Créer un ingrédient</button></div>
       <div id="ingredientRows" class="ingredient-editor"></div>
       <button type="button" class="btn btn-dark add-line" id="addIngredientRow">＋ Ajouter un composant</button>
-      <div class="section-title">Étapes de préparation</div>
-      <div id="stepRows" class="step-editor"></div>
+      <div class="section-title">Étapes de préparation</div><div id="stepRows" class="step-editor"></div>
       <button type="button" class="btn btn-dark add-line" id="addStepRow">＋ Ajouter une étape</button>
       <div class="modal-actions"><button type="button" class="btn btn-ghost" data-close="recipeDialog">Annuler</button><button type="submit" class="btn btn-gold">✦ Enregistrer la recette</button></div>
     </form>
   </dialog>
-
   <dialog id="ingredientDialog" class="modal small-modal">
-    <form id="ingredientForm" method="dialog">
-      <div class="modal-head"><div><div class="eyebrow">Le garde-manger</div><h2>Ingrédients</h2></div><button type="button" class="close-btn" data-close="ingredientDialog">×</button></div>
-      <p class="modal-intro">Un ingrédient est créé une seule fois, puis réutilisé dans toutes les recettes.</p>
-      <div class="inline-create">
-        <input id="newIngredientName" placeholder="Nom de l'ingrédient" required>
-        <input id="newIngredientIcon" placeholder="Icône" value="✦" maxlength="4" aria-label="Icône">
-        <button class="btn btn-gold" type="submit">Ajouter</button>
-      </div>
-      <div id="ingredientCatalog" class="ingredient-catalog"></div>
-    </form>
+    <form id="ingredientForm" method="dialog"><div class="modal-head"><div><div class="eyebrow">Le garde-manger</div><h2>Ingrédients</h2></div><button type="button" class="close-btn" data-close="ingredientDialog">×</button></div><p class="modal-intro">Un ingrédient est créé une seule fois, puis réutilisé dans toutes les recettes.</p><div class="inline-create"><input id="newIngredientName" placeholder="Nom de l'ingrédient" required><input id="newIngredientIcon" placeholder="Icône" value="✦" maxlength="4" aria-label="Icône"><button class="btn btn-gold" type="submit">Ajouter</button></div><div id="ingredientCatalog" class="ingredient-catalog"></div></form>
   </dialog>
-
-  <dialog id="cookDialog" class="modal cook-modal">
-    <div class="modal-head"><div><div class="eyebrow">En cuisine</div><h2 id="cookTitle">Préparation</h2></div><button type="button" class="close-btn" data-close="cookDialog">×</button></div>
-    <div class="cook-progress"><div id="cookProgressFill"></div></div>
-    <div class="cook-step-number" id="cookStepNumber">ÉTAPE 1</div>
-    <p class="cook-instruction" id="cookInstruction"></p>
-    <div class="cook-controls"><button class="btn btn-dark" id="cookPrev">← Précédent</button><button class="btn btn-gold" id="cookNext">Étape suivante →</button></div>
-  </dialog>
+  <dialog id="cookDialog" class="modal cook-modal"><div class="modal-head"><div><div class="eyebrow">En cuisine</div><h2 id="cookTitle">Préparation</h2></div><button type="button" class="close-btn" data-close="cookDialog">×</button></div><div class="cook-progress"><div id="cookProgressFill"></div></div><div class="cook-step-number" id="cookStepNumber">ÉTAPE 1</div><p class="cook-instruction" id="cookInstruction"></p><div class="cook-controls"><button class="btn btn-dark" id="cookPrev">← Précédent</button><button class="btn btn-gold" id="cookNext">Étape suivante →</button></div></dialog>
   <div id="toast" class="toast" role="status"></div>
   <script src="app.js"></script>
+  <script src="analysis-review.js"></script>
 </body>
 </html>
