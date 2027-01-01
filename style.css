@@ -22,3 +22,22 @@ footer{display:flex;justify-content:space-between;color:#77654b;font:9px Cinzel,
 .catalog-item.editing{grid-column:1/-1;display:grid;grid-template-columns:42px minmax(100px,1fr) minmax(80px,.7fr) auto auto}
 .catalog-item.editing input{min-width:0;width:100%;background:#100b08;border:1px solid #6b4d2b;border-radius:3px;color:#ead9b8;padding:6px}
 @media(max-width:620px){.catalog-item.editing{grid-template-columns:38px minmax(80px,1fr);}.catalog-item.editing button{padding:6px}}
+
+/* Onglet d'analyse et d'importation IA */
+.analysis-panel{margin:8px 0 18px;padding:20px;}
+.analysis-panel[hidden],#libraryView[hidden]{display:none!important;}
+.analysis-intro{max-width:850px;color:#c2b294;line-height:1.45;margin:2px 0 18px;}
+.analysis-section-title{font:600 13px Cinzel,serif;color:#e0bb6c;letter-spacing:.5px;margin:18px 0 9px;padding-bottom:7px;border-bottom:1px solid #4b3722;}
+.analysis-prompt,.analysis-json{display:block;width:100%;min-height:180px;resize:vertical;background:#100b08;border:1px solid #5d4429;border-radius:4px;color:#e6d7b9;padding:12px;outline:0;font:13px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;}
+.analysis-prompt:focus,.analysis-json:focus,.analysis-key:focus{border-color:#c49a50;box-shadow:0 0 0 2px #c49a5022;}
+.analysis-json{min-height:250px;}
+.analysis-actions{display:flex;align-items:center;justify-content:flex-end;gap:12px;margin-top:10px;}
+.analysis-help{color:#a99b82;font-size:13px;margin:8px 0 17px;line-height:1.4;}
+.analysis-help code{color:#e4c47d;background:#ffffff0b;padding:2px 4px;border-radius:3px;}
+.analysis-key-label{display:block;color:#cdb47f;font-size:14px;margin:14px 0 6px;}
+.analysis-key{width:min(440px,100%);background:#100b08;border:1px solid #5d4429;border-radius:3px;color:#e6d7b9;padding:10px;outline:0;}
+.analysis-import-actions{justify-content:space-between;border-top:1px solid #49341f;padding-top:15px;margin-top:16px;}
+.analysis-status{color:#b9a783;font-size:13px;}
+#analysisTabBtn[aria-pressed="true"]{border-color:#e1bd70;color:#fff0c8;}
+button:disabled{opacity:.55;cursor:wait;}
+@media(max-width:620px){.analysis-panel{padding:13px}.analysis-import-actions{align-items:stretch;flex-direction:column}.analysis-import-actions .btn{width:100%}.analysis-prompt{min-height:220px}.analysis-json{min-height:220px}}

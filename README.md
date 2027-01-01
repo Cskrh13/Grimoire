@@ -19,7 +19,9 @@ Petit site de recettes inspiré de l'ambiance des interfaces de métiers fantasy
 - Utilisez **Exporter** pour télécharger une sauvegarde JSON complète.
 - Utilisez **Importer** pour restaurer une sauvegarde.
 
-**Important :** GitHub Pages sert des fichiers statiques. Le site ne peut pas écrire directement dans `ingredients.json` ou `recipes.json` sur GitHub. Pour publier les modifications dans le dépôt, exportez la sauvegarde, puis recopiez les tableaux `ingredients` et `recipes` dans les fichiers JSON correspondants avant de faire un commit/push.
+**Publication via Cloudflare Worker :** l'onglet « Analyse recette » permet de coller le JSON produit par ChatGPT ou Claude, puis de publier la recette dans GitHub via le Worker Cloudflare. Le Worker fourni écrit dans un fichier combiné `grimoire.json` contenant les tableaux `ingredients` et `recipes` (il ne modifie pas séparément `ingredients.json` et `recipes.json`). Le site lit ce fichier distant en priorité lorsqu'il est disponible.
+
+Avant utilisation, configurez dans le Worker `OWNER`, `REPO` et `ALLOWED_ORIGIN` avec le propriétaire, le dépôt et l'origine exacte de votre site GitHub Pages. Conservez `GITHUB_TOKEN` et `WRITE_KEY` dans les secrets Cloudflare. La clé `WRITE_KEY` est demandée dans l'onglet au moment de l'importation et n'est pas enregistrée dans le navigateur.
 
 ## Personnalisation
 

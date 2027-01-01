@@ -22,10 +22,12 @@
         <button class="btn btn-ghost" id="exportBtn" title="Exporter les données">⇩ <span>Exporter</span></button>
         <button class="btn btn-ghost" id="importBtn" title="Importer une sauvegarde">⇧ <span>Importer</span></button>
         <input type="file" id="importFile" accept="application/json,.json" hidden>
+        <button class="btn btn-ghost" id="analysisTabBtn" aria-pressed="false">✦ <span>Analyse recette</span></button>
         <button class="btn btn-gold" id="addRecipeBtn">＋ Ajouter une recette</button>
       </div>
     </header>
 
+    <div id="libraryView">
     <section class="progress-row">
       <span class="progress-label">RECETTES DU GRIMOIRE</span>
       <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
@@ -61,6 +63,24 @@
           <p>Sélectionnez une recette dans le répertoire pour découvrir ses composants et ses étapes de préparation.</p>
         </div>
       </section>
+    </section>
+    </div>
+
+    <section id="analysisPanel" class="analysis-panel panel" hidden>
+      <div class="panel-heading"><span>✦ Analyse recette</span><span class="muted">Importation assistée par IA</span></div>
+      <p class="analysis-intro">Copie ce prompt dans ChatGPT ou Claude avec la photo de ta recette. Colle ensuite le JSON obtenu dans la zone ci-dessous pour l'ajouter au Grimoire.</p>
+      <div class="analysis-section-title">1. Prompt à envoyer à l'IA</div>
+      <textarea id="analysisPrompt" class="analysis-prompt" readonly></textarea>
+      <div class="analysis-actions"><button class="btn btn-gold" id="copyPromptBtn">⧉ Copier le prompt</button></div>
+      <div class="analysis-section-title">2. Résultat JSON de l'IA</div>
+      <textarea id="analysisJson" class="analysis-json" spellcheck="false" placeholder='Colle ici le JSON retourné par ChatGPT ou Claude…'></textarea>
+      <div class="analysis-help">Format attendu : un objet JSON avec <code>ingredients_to_add</code> et <code>recipe_to_add</code>. Les nouveaux ingrédients seront créés automatiquement et les ingrédients déjà connus seront réutilisés.</div>
+      <label class="analysis-key-label" for="writeKey">3. Clé d'écriture du Worker</label>
+      <input id="writeKey" class="analysis-key" type="password" autocomplete="off" placeholder="WRITE_KEY (non enregistrée dans le navigateur)">
+      <div class="analysis-actions analysis-import-actions">
+        <span id="analysisStatus" class="analysis-status" role="status">Les données seront publiées dans grimoire.json sur GitHub.</span>
+        <button class="btn btn-gold" id="importAnalysisBtn">✦ Importer la recette</button>
+      </div>
     </section>
     <footer><span>LE GRIMOIRE DES SAVEURS</span><span>Un peu de magie, beaucoup de gourmandise.</span></footer>
   </main>
